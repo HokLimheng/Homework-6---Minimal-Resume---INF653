@@ -1,0 +1,169 @@
+{{!-- ── Hero / Profile Section ──────────────────────────────────────────── --}}
+<section class="hero section">
+  <div class="hero__avatar">
+    {{!-- Use {{#if}} to show photo when available, otherwise fall back to initials --}}
+    {{#if photo}}
+      <img class="avatar-photo" src="{{photo}}" alt="{{name}}" />
+    {{else}}
+      <span class="avatar-initials">{{initials name}}</span>
+    {{/if}}
+  </div>
+
+  <div class="hero__info">
+    <h1 class="hero__name">{{name}}</h1>
+    <p class="hero__title">{{title}}</p>
+
+    {{!-- Use {{#if}} helper to conditionally show the "open to work" badge --}}
+    {{#if openToWork}}
+      <span class="badge badge--green">Open to Work</span>
+    {{else}}
+      <span class="badge badge--grey">Not Available</span>
+    {{/if}}
+
+    <div class="hero__contacts">
+      <span>{{email}}</span>
+      <span>{{phone}}</span>
+      <span>{{location}}</span>
+    </div>
+    <div class="hero__links">
+      <a href="https://{{github}}" target="_blank">GitHub</a>
+      <a href="https://{{linkedin}}" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+{{!-- ── Summary Section ──────────────────────────────────────────────────── --}}
+<section class="section">
+  <h2 class="section__title">About Me</h2>
+  <p class="summary">{{summary}}</p>
+</section>
+
+{{!-- ── Skills Section ─────────────────────────────────────────────────────── --}}
+<section class="section">
+  <h2 class="section__title">Skills</h2>
+
+  <div class="skills-grid">
+    {{!-- Use {{#each}} to iterate over skill groups --}}
+    {{#each skillGroups}}
+      <div class="skill-group">
+        <h3 class="skill-group__title">{{this.category}}</h3>
+
+        {{!-- Use partial to render each skill as a tag --}}
+        <div class="skill-tags">
+          {{#each this.skills}}
+            {{> skill-item skill=this}}
+          {{/each}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>
+
+{{!-- ── Experience Section ─────────────────────────────────────────────────── --}}
+{{!-- Use {{#if hasItems}} custom helper to guard the section --}}
+{{#if experience}}
+<section class="section">
+  <h2 class="section__title">Experience</h2>
+
+  {{#each experience}}
+    <div class="card">
+      <div class="card__header">
+        <div>
+          <h3 class="card__title">{{this.role}}</h3>
+          <p class="card__subtitle">{{this.company}} &mdash; {{this.location}}</p>
+        </div>
+        <span class="card__date">
+          {{dateRange this.start this.end}}
+          {{!-- Use {{#if}} to show "Current" chip --}}
+          {{#if this.current}}
+            <span class="badge badge--blue">Current</span>
+          {{/if}}
+        </span>
+      </div>
+
+      {{!-- Use {{#unless}} to hide list when highlights are empty --}}
+      {{#unless (hasItems this.highlights)}}
+        <p class="card__empty">No highlights listed.</p>
+      {{else}}
+        <ul class="card__list">
+          {{#each this.highlights}}
+            <li>{{this}}</li>
+          {{/each}}
+        </ul>
+      {{/unless}}
+    </div>
+  {{/each}}
+</section>
+{{/if}}
+
+{{!-- ── Education Section ──────────────────────────────────────────────────── --}}
+{{#if education}}
+<section class="section">
+  <h2 class="section__title">Education</h2>
+
+  {{#each education}}
+    <div class="card">
+      <div class="card__header">
+        <div>
+          <h3 class="card__title">{{this.degree}}</h3>
+          <p class="card__subtitle">{{this.institution}} &mdash; {{this.location}}</p>
+        </div>
+        <span class="card__date">
+          {{dateRange this.start this.end}}
+          {{#if this.current}}
+            <span class="badge badge--blue">Current</span>
+          {{/if}}
+        </span>
+      </div>
+
+      {{!-- Only show GPA if it exists using {{#if}} --}}
+      {{#if this.gpa}}
+        <p class="card__meta">GPA: <strong>{{this.gpa}} / 4.0</strong></p>
+      {{/if}}
+    </div>
+  {{/each}}
+</section>
+{{/if}}
+
+{{!-- ── Projects Section ───────────────────────────────────────────────────── --}}
+{{#if projects}}
+<section class="section">
+  <h2 class="section__title">Projects</h2>
+
+  <div class="projects-grid">
+    {{#each projects}}
+      <div class="project-card">
+        <h3 class="project-card__name">{{this.name}}</h3>
+        <p class="project-card__desc">{{this.description}}</p>
+
+        <div class="project-card__tech">
+          {{#each this.tech}}
+            <span class="tag">{{this}}</span>
+          {{/each}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>
+{{/if}}
+
+{{!-- ── Languages Section ──────────────────────────────────────────────────── --}}
+{{#if languages}}
+<section class="section">
+  <h2 class="section__title">Languages</h2>
+
+  <div class="lang-list">
+    {{#each languages}}
+      <div class="lang-item">
+        <span class="lang-item__name">{{this.language}}</span>
+        {{!-- ifEq custom block helper: green for Native, grey otherwise --}}
+        {{#ifEq this.proficiency "Native"}}
+          <span class="badge badge--green">{{this.proficiency}}</span>
+        {{else}}
+          <span class="badge badge--grey">{{this.proficiency}}</span>
+        {{/ifEq}}
+      </div>
+    {{/each}}
+  </div>
+</section>
+{{/if}}
